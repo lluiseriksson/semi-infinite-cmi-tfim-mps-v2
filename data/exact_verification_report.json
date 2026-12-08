@@ -147,6 +147,7 @@
     },
     "w2_exact_splitting_identity": "(nu_+ - nu_-)^2 = (g_1 + g_{-1})^2",
     "w2_nu_diff_series": "k**5/16 + k**3/4",
+    "w2_pbar_minus_pctm_O6": "-35*k**6/4096",
     "w1_leading_cmi_coeff": "ln(2)/8 * k^2",
     "w2_leading_cmi_coeff": "k**4/16"
   },

@@ -2,7 +2,7 @@
 
 **AIRR.SCIENCE Record:** [`ARR-2026-7X027P5YTZ9M88CK`](https://airr.science/papers/ARR-2026-7X027P5YTZ9M88CK/) (Version 2)  
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
-**Release Tag:** `v1.0.0` | **License:** MIT (code & Lean), CC-BY-4.0 (manuscript), CC0-1.0 (data)
+**Release Tag:** `v1.0.1` | **License:** MIT (code & Lean), CC-BY-4.0 (manuscript), CC0-1.0 (data)
 
 ## Overview
 

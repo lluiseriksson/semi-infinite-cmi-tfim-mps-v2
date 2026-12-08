@@ -90,13 +90,13 @@
 \maketitle
 
 \begin{abstract}
-We establish a self-contained mathematical, formally verified, and exact-arithmetic framework for the semi-infinite conditional mutual information (CMI) $\cmi = S(AB) + S(BC) - S(B) - S(ABC)$ separating two semi-infinite half-chains $A, C$ by a contiguous collar $B(w)$ of width $w$ in one-dimensional pure quantum spin chains. This Version 2 upgrade substantially replaces and expands the archived Version 1 numerical note of \texttt{ARR-2026-7X027P5YTZ9M88CK}, resolving every structural, physical, and reproducibility gap identified in its prior assessments. All algebraic results are machine-checked in a standalone zero-Mathlib Lean~4.36.0 formalization (38 audited theorems across \texttt{SemiInfiniteCMICore.lean} and \texttt{MPSParitySeparation.lean}, compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational/symbolic Python/SymPy suite (6 suites, 7/7 \texttt{pytest -W error}) and a 50-digit thermodynamic-limit ($L=\infty$) free-fermion Toeplitz--CTM benchmark in public MIT repository \url{https://github.com/lluiseriksson/semi-infinite-cmi-tfim-mps-v2} (tag \texttt{v1.0.0}).
+We establish a self-contained mathematical, formally verified, and exact-arithmetic framework for the semi-infinite conditional mutual information (CMI) $\cmi = S(AB) + S(BC) - S(B) - S(ABC)$ separating two semi-infinite half-chains $A, C$ by a contiguous collar $B(w)$ of width $w$ in one-dimensional pure quantum spin chains. This Version 2 upgrade substantially replaces and expands the archived Version 1 numerical note of \texttt{ARR-2026-7X027P5YTZ9M88CK}, resolving every structural, physical, and reproducibility gap identified in its prior assessments. All algebraic results are machine-checked in a standalone zero-Mathlib Lean~4.36.0 formalization (38 audited theorems across \texttt{SemiInfiniteCMICore.lean} and \texttt{MPSParitySeparation.lean}, compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational/symbolic Python/SymPy suite (6 suites, 7/7 \texttt{pytest -W error}) and a 50-digit thermodynamic-limit ($L=\infty$) free-fermion Toeplitz--CTM benchmark in public MIT repository \url{https://github.com/lluiseriksson/semi-infinite-cmi-tfim-mps-v2} (tag \texttt{v1.0.1}).
 
 Our results organize into four interconnected pillars:
 (1)~\emph{Semi-infinite cancellation, two-site averaging, SSA convexity, and cat-state obstruction:} we prove exact odd-width cancellation under two-site unit-cell periodicity, isolate the exact even-width systematic bias $\Delta_{\mathrm{even}} = S_1 - S_0$ incurred when $S(B(w))$ is not shift-averaged (and its cancellation under two-shift averaging), establish strong-subadditivity monotonicity, discrete convexity $\Delta^2 I(w) \ge 0$, and telescoping, and prove the exact symmetric cat-state obstruction $I_{\mathrm{sym}}(w) \to \ln 2 > 0$ in the ferromagnetic phase ($0 < h < 1$).
 (2)~\emph{Universal quadratic decay law and $\mathbb{Z}_2$-parity sector separation:} via the exact $\chi^2 \times \chi^2$ boundary-state isomorphism $\cmi = D(\sigma_{LR}(w)\,\|\,\sigma_L \otimes \sigma_R)$ with exact marginal preservation $\Tr_L\delta(w)=\Tr_R\delta(w)=0$, we prove that the first-order entropy variation vanishes identically, forcing the universal factor-of-2 law $\xicmi = \xifull/2$. For right-canonical $\chi=2$ $\mathbb{Z}_2$-symmetric MPS we prove an exact $d=2$ no-even-dominance constraint $\lambda_e = \lambda_+\lambda_-$, an exact $(p_0,p_1)$-independent KMS $\chi^2$-divergence identity $\chi^2_{\mathrm{KMS}}(w) = \lambda_e^{2w}+\lambda_+^{2w}+\lambda_-^{2w}$, a closed-form Bell-diagonal family satisfying the non-asymptotic sandwich $\frac{1}{2}\lambda_{\max}^{2w} \le \cmi \le 3\lambda_{\max}^{2w}$, and exact rational witnesses separating all three parity regimes (odd-dominated, exact TFIM double-factor-of-2 coincidence, even-dominated) plus a zero-even-sector counterexample ($\lambda_e=0$, $\lambda_+=24/25$). This resolves Version~1's central misidentification: its observed $\xirec \approx \xi_{\mathrm{corr}}^{\mathrm{TeNPy}}$ arose from a double cancellation between the universal quadratic halving $\xicmi=\xiz/2$ and TeNPy's parity-even sector restriction $\xieven=\xiz/2$.
 (3)~\emph{Pre-asymptotic estimator theory:} we prove exact two- and three-mode Tur\'an log-convexity ($R(w+1)>R(w)$), prove that power-law prefactors $I(w)=Cw^{-\gamma}e^{-\alpha_\infty w}$ force every finite-window OLS rate $\hat{\alpha} > \alpha_\infty$ to fail asymptotically as an A-CMI certificate, and introduce the half-shifted Richardson estimator $\asafe(w) = (w+\tfrac{3}{2})r(w+1)-(w+\tfrac{1}{2})r(w)$, proving via an exact polynomial $\operatorname{artanh}$ bracket ($160w^3+628w^2+788w+317>0$) that $\asafe(w) < \alpha_\infty$ strictly for all $w\ge 1$ with $O(w^{-3})$ accuracy on pure power-law-prefactored exponentials.
-(4)~\emph{Exact thermodynamic-limit 1D TFIM verification:} we derive exact rational Toeplitz perturbation series yielding $I_{\mathrm{TFIM}}(1;h)=\frac{\ln 2}{8}h^{-2}+O(h^{-4}\ln h)$ and $I_{\mathrm{TFIM}}(2;h)=\frac{1}{16}h^{-4}+O(h^{-6})$, present a 50-digit $L=\infty$ phase scan ($h\in\{3.0,2.0,1.5,1.2,1.05,1.005\}$, $w=1\dots 40$) demonstrating a $950\times$ decay-rate error reduction at $h=1.5$ ($7.32\% \to 0.0077\%$), and reconcile every Version~1 Table~1 datum quantitatively.
+(4)~\emph{Exact thermodynamic-limit 1D TFIM verification:} we derive exact rational Toeplitz perturbation series yielding $I_{\mathrm{TFIM}}(1;h)=\frac{\ln 2}{8}h^{-2}+O(h^{-4}\ln h)$ and $I_{\mathrm{TFIM}}(2;h)=\frac{1}{16}h^{-4}+O(h^{-6}\ln h)$, present a 50-digit $L=\infty$ phase scan ($h\in\{3.0,2.0,1.5,1.2,1.05,1.005\}$, $w=1\dots 40$) demonstrating a $950\times$ decay-rate error reduction at $h=1.5$ ($7.32\% \to 0.0077\%$), and reconcile every Version~1 Table~1 datum quantitatively.
 \end{abstract}
 
 \noindent\textbf{Keywords:} conditional mutual information, approximate quantum Markov chain, matrix product states, transverse-field Ising model, transfer-matrix parity sectors, $\chi^2$-divergence, Richardson extrapolation, Lean 4 formal verification.
@@ -205,13 +205,13 @@ Immediate from $I(w) - I(w+1) = S(B(w+1)) - S(B(w)) = \delta(w)$ and induction o
 \begin{proposition}[Ferromagnetic cat-state obstruction and algebraic A-CMI bridge]
 \label{prop:ghz-acmi}
 \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
-  \item \emph{Symmetric cat-state obstruction:} In the ferromagnetic phase ($0 < h < 1$) of Eq.~\eqref{eq:tfim}, the unique finite-volume $\mathbb{Z}_2$-symmetric ground state $|\Psi_{\mathrm{sym}}\rangle = \frac{1}{\sqrt{2}}(|\Psi_+\rangle + |\Psi_-\rangle)$ approaches a macroscopic superposition of two macroscopically orthogonal symmetry-broken pure states $|\Psi_\pm\rangle$, adding an offset $\ell = \ln 2$ to both $S_{\mathrm{cut}}$ and $S(B(w))$ relative to $|\Psi_\pm\rangle$. Consequently,
+  \item \emph{Symmetric cat-state obstruction:} In the ferromagnetic phase ($0 < h < 1$) of Eq.~\eqref{eq:tfim}, the unique finite-volume $\mathbb{Z}_2$-symmetric ground state $|\Psi_{\mathrm{sym}}\rangle = \frac{1}{\sqrt{2}}(|\Psi_+\rangle + |\Psi_-\rangle)$ is an equal superposition of two macroscopically orthogonal symmetry-broken pure states $|\Psi_\pm\rangle$. Across any semi-infinite cut, $S_{\mathrm{cut}}^{\mathrm{sym}} = S_{\mathrm{cut}}^{\mathrm{SB}} + \ln 2$, whereas for any finite collar $B(w)$ at $h > 0$ the reduced states $\rho_{B(w)}^\pm$ retain non-zero overlap, so $S^{\mathrm{sym}}(B(w)) \le S^{\mathrm{SB}}(B(w)) + \ln 2$ (strict for finite $w$ when $h>0$, approaching equality as $w \to \infty$ and exact for all $w$ at $h=0$). Consequently, the algebraic offset identity for $\ell = \ln 2$ gives
   \begin{equation}
-    I_{\mathrm{sym}}(w) = 2(S_{\mathrm{cut}}^{\mathrm{SB}} + \ell) - (S^{\mathrm{SB}}(B(w)) + \ell) = I_{\mathrm{SB}}(w) + \ell \xrightarrow[w\to\infty]{} \ln 2 > 0.
+    I_{\mathrm{sym}}(w) \ge 2(S_{\mathrm{cut}}^{\mathrm{SB}} + \ell) - (S^{\mathrm{SB}}(B(w)) + \ell) = I_{\mathrm{SB}}(w) + \ell \xrightarrow[w\to\infty]{} \ln 2 > 0,
     \label{eq:cat-obstruction}
   \end{equation}
-  In the exact GHZ limit ($h = 0$), $S_{\mathrm{cut}} = S(B(w)) = \ln 2$ for every $w \ge 1$, giving $I_{\mathrm{GHZ}}(w) = \ln 2$ identically. Thus approximate Markov decay $I(w) \to 0$ requires clustering (unique pure ground state at $h>1$, or a symmetry-broken extremal ground state $|\Psi_\pm\rangle$ at $0<h<1$, which by Kramers--Wannier duality decays at rate $2\ln(1/h)$).
-  \item \emph{Algebraic Fawzi--Renner / A-CMI bridge:} If a recovery map satisfies the Fawzi--Renner bound $2\Delta_F(w) \le \cmi$ \cite{FawziRenner2015} and the state satisfies an A-CMI envelope $\cmi \le K q^w$ ($q = e^{-\alpha} \in (0,1)$), then $K q^w \le 2\varepsilon$ certifies $\Delta_F(w) \le \varepsilon$, giving the explicit recovery width threshold $w_\star(\varepsilon) = \lceil \alpha^{-1}\ln(K/(2\varepsilon))\rceil$.
+  with equality identically in the GHZ limit ($h = 0$, where $S_{\mathrm{cut}} = S(B(w)) = \ln 2$ for every $w \ge 1$). Thus approximate Markov decay $I(w) \to 0$ requires clustering: either the unique paramagnetic ground state ($h>1$, rate $2\ln h$) or a symmetry-broken extremal ground state $|\Psi_\pm\rangle$ ($0<h<1$, where connected correlations are generated by kink pairs with $\xifull^{\mathrm{SB}} = (2\ln(1/h))^{-1}$ and CMI decays at rate $4\ln(1/h)$, while $I_{\mathrm{sym}}(w) - \ln 2$ decays at rate $2\ln(1/h)$).
+  \item \emph{Algebraic Fawzi--Renner / A-CMI bridge:} Define the recovery fidelity defect $\Delta_F(w) := 1 - F(\rho_{ABC}, (\id_A \otimes \mathcal{R}_{B\to BC})(\rho_{AB}))$. If a recovery map satisfies the Fawzi--Renner bound $2\Delta_F(w) \le \cmi$ \cite{FawziRenner2015} and the state satisfies an A-CMI envelope $\cmi \le K q^w$ ($q = e^{-\alpha} \in (0,1)$, $K>0$), then $K q^w \le 2\varepsilon$ certifies $\Delta_F(w) \le \varepsilon$, giving the explicit recovery width threshold $w_\star(\varepsilon) = \max\bigl(1,\, \lceil \alpha^{-1}\ln(K/(2\varepsilon))\rceil\bigr)$.
 \end{enumerate}
 \end{proposition}
 
@@ -253,7 +253,7 @@ Writing $\delta(w) := \sigma_{LR}(w) - \sigma_0 = O(\lambda_{\max}^w)$, exact ma
   \Tr\!\bigl(\delta(w)\ln(\sigma_L\otimes\sigma_R)\bigr) = \Tr_L\bigl(\Tr_R(\delta(w))\ln\sigma_L\bigr) + \Tr_R\bigl(\Tr_L(\delta(w))\ln\sigma_R\bigr) = 0.
   \label{eq:first-order-vanish}
 \end{equation}
-Combining quantum Pinsker's inequality on the left with Petz--R\'enyi monotonicity $D(\rho\|\sigma) \le D_2(\rho\|\sigma) = \ln\Tr(\rho^2\sigma^{-1}) \le \Tr((\rho-\sigma)^2\sigma^{-1})$ (and the KMS $\chi^2$-divergence $\chi^2_{\mathrm{KMS}}(\rho\|\sigma) := \Tr(\delta \sigma^{-1/2}\delta \sigma^{-1/2})$ \cite{TemmeKastoryano2010}) on the right produces a universal quadratic scaling: both lower and upper bounds scale as $\|\delta(w)\|^2 = O(\lambda_{\max}^{2w}) = O(e^{-2w/\xifull})$, forcing $\xicmi = \xifull/2$.
+Combining quantum Pinsker's inequality $\frac{1}{2}\|\delta(w)\|_1^2 \le D(\sigma_{LR}(w)\|\sigma_0)$ on the left with the sandwiched R\'enyi-$2$ bound $D(\rho\|\sigma) \le \widetilde{D}_2(\rho\|\sigma) = \ln\Tr\bigl((\sigma^{-1/4}\rho\sigma^{-1/4})^2\bigr) \le \Tr(\delta\sigma^{-1/2}\delta\sigma^{-1/2}) =: \chi^2_{\mathrm{KMS}}(\rho\|\sigma)$ \cite{TemmeKastoryano2010} on the right produces a universal quadratic scaling: both lower and upper bounds scale as $\|\delta(w)\|^2 = O(\lambda_{\max}^{2w}) = O(e^{-2w/\xifull})$ (whenever the leading eigenmode couples non-trivially to the boundary state and $\mathcal{E}$ has no Jordan obstruction), forcing $\xicmi = \xifull/2$.
 
 \subsection{Exact \texorpdfstring{$d=2, \chi=2$}{d=2, chi=2} No-Even-Dominance Constraint and KMS \texorpdfstring{$\chi^2$}{chi2} Cancellation}
 
@@ -265,7 +265,7 @@ To analyze $\mathbb{Z}_2$ parity sectors explicitly, consider a right-canonical 
 
 \begin{theorem}[General $d=2,\chi=2$ MPS constraint and $p$-independent KMS $\chi^2$ cancellation]
 \label{thm:d2-chi2}
-Over any ordered field $F$ of characteristic $0$, let $a^2+c^2=1$, $b^2+d^2=1$, and $c^2+d^2 \neq 0$.
+Over any ordered field $F$ of characteristic $0$, let $a^2+c^2=1$, $b^2+d^2=1$, and $c^2+d^2 \neq 0$ (and for part~(iii), assume $c \neq 0$ and $d \neq 0$ so that $p_0, p_1 > 0$ and $\sigma_0$ is invertible).
 \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
   \item \emph{No-even-dominance constraint:} The $\mathbb{Z}_2$-even subleading eigenvalue factors identically as
   \begin{equation}
@@ -346,7 +346,7 @@ Parts (i)--(iv) are machine-checked in Lean~4.36.0 across \texttt{bell\_eigenval
 \toprule
 \textbf{Witness / Regime} & \textbf{Rational Params} & $\lambda_e$ & $\lambda_+$ & $\lambda_-$ & $\xifull$ & $\xicmi$ & $\xieven$ \textbf{\& Ordering} \\
 \midrule
-Regime A (Odd-dom.) & $(u,v,t)=(\tfrac{6}{7},\tfrac{2}{7},\tfrac{3}{7})$ & $\tfrac{31}{49}$ & $\tfrac{41}{49}$ & $\tfrac{23}{49}$ & $5.612$ & $2.806$ & $2.184$ \; ($\xifull > \xicmi > \xieven$) \\
+Regime A (Odd-dom.) & $(u,v,t)=(\tfrac{6}{7},\tfrac{2}{7},\tfrac{3}{7})$ & $\tfrac{31}{49}$ & $\tfrac{41}{49}$ & $\tfrac{23}{49}$ & $5.610$ & $2.805$ & $2.184$ \; ($\xifull > \xicmi > \xieven$) \\
 Regime B (TFIM coinc.) & $u_{\mathrm{sq}}=\tfrac{56}{81},\,v=\tfrac{1}{3},\,t=\tfrac{4}{9}$ & $\tfrac{49}{81}$ & $\tfrac{7}{9}$ & $\tfrac{31}{81}$ & $3.979$ & $1.990$ & $1.990$ \; ($\xifull > \xicmi = \xieven$) \\
 Regime C (Even-dom.) & $(u,v,t)=(\tfrac{2}{3},\tfrac{2}{3},\tfrac{1}{3})$ & $\tfrac{7}{9}$ & $\tfrac{1}{9}$ & $-\tfrac{1}{9}$ & $3.979$ & $1.990$ & $3.979$ \; ($\xifull = \xieven > \xicmi$) \\
 Zero-Even ($d=2$) & $(a,c,b,d)=(\tfrac{4}{5},\tfrac{3}{5},\tfrac{3}{5},\tfrac{4}{5})$ & $0$ & $\tfrac{24}{25}$ & $0$ & $24.497$ & $12.248$ & $0$ \; ($\xieven=0$, $\xicmi>12$) \\
@@ -384,11 +384,12 @@ Over any ordered field $F$:
     \label{eq:turan2}
   \end{equation}
   so the discrete ratio $R(w) := I_2(w+1)/I_2(w)$ is strictly increasing ($R(w) < R(w+1)$) and strictly bracketed in $(q_2, q_1)$ for every $w \in \mathbb{N}$. Consequently, when $q_1 < 1$, $\xiloc(w) = (-\ln R(w))^{-1}$ increases strictly toward $\xi_\infty = (-\ln q_1)^{-1}$ from below.
-  \item For any three-mode mixture $I_3(w) = \sum_{j=1}^3 c_j q_j^w$,
+  \item For any three-mode mixture $I_3(w) = \sum_{j=1}^3 c_j q_j^w$, the algebraic identity
   \begin{equation}
-    I_3(w) I_3(w+2) - I_3(w+1)^2 = \sum_{1\le i<j\le 3} c_i c_j q_i^w q_j^w (q_i - q_j)^2 \ge 0.
+    I_3(w) I_3(w+2) - I_3(w+1)^2 = \sum_{1\le i<j\le 3} c_i c_j q_i^w q_j^w (q_i - q_j)^2
     \label{eq:turan3}
   \end{equation}
+  holds over any field; whenever $c_j \ge 0$ and $q_j \ge 0$ for all $j \in \{1,2,3\}$, the right-hand side is non-negative ($\ge 0$).
 \end{enumerate}
 \end{theorem}
 
@@ -485,9 +486,9 @@ Consequently:
     (\nu_+ - \nu_-)^2 = \Tr(T_2^\top T_2) - 2\det(T_2) = (g_1 + g_{-1})^2 = \frac{k^6}{16} + O(k^8).
     \label{eq:w2-splitting}
   \end{equation}
-  Thus $p_\pm = \frac{1-\nu_\pm}{2} = p_0 \mp \Delta_2$ with $p_0 = \frac{k^2}{16}+O(k^4)$ and $\Delta_2 = \frac{\nu_+-\nu_-}{4} = \frac{k^3}{16}+O(k^5)$. Expanding $2 H_2(p_0) - [H_2(p_0+\Delta_2) + H_2(p_0-\Delta_2)] = \Delta_2^2/[p_0(1-p_0)] + O(\Delta_2^4/p_0^3)$ gives
+  Moreover, the mean block occupation $\bar{p}_2 := \frac{2 - (\nu_+ + \nu_-)}{4} = \frac{k^2}{16} + \frac{7k^4}{256} + \frac{17k^6}{2048} + O(k^8)$ matches the leading CTM occupation $p_{\mathrm{CTM}} := \frac{q_{\mathrm{CTM}}}{1+q_{\mathrm{CTM}}} = \frac{k^2}{16} + \frac{7k^4}{256} + \frac{69k^6}{4096} + O(k^8)$ identically through $O(k^4)$ (with exact mismatch $\bar{p}_2 - p_{\mathrm{CTM}} = -\frac{35}{4096}k^6 + O(k^8)$ verified in Suite~5), while the half-splitting is $\Delta_2 = \frac{\nu_+-\nu_-}{4} = \frac{k^3}{16}+O(k^5)$. Expanding $2 H_2(p_{\mathrm{CTM}}) - [H_2(\bar{p}_2+\Delta_2) + H_2(\bar{p}_2-\Delta_2)] = \Delta_2^2/[p_{\mathrm{CTM}}(1-p_{\mathrm{CTM}})] + O(k^6\ln k)$ (where the $O(k^6)$ mismatch and $j\ge 1$ CTM modes enter at $O(k^6\ln k)$) gives
   \begin{equation}
-    I_{\mathrm{TFIM}}(2; h) = \frac{(k^3/16)^2}{k^2/16} + O(k^6) = \frac{1}{16}\,h^{-4} + O(h^{-6}).
+    I_{\mathrm{TFIM}}(2; h) = \frac{(k^3/16)^2}{k^2/16} + O(k^6\ln k) = \frac{1}{16}\,h^{-4} + O(h^{-6}\ln h).
     \label{eq:I2-large-h}
   \end{equation}
 \end{enumerate}
@@ -576,7 +577,7 @@ Unit-cell averaging & Unspecified for $S(B)$ & Exact bias $\Delta=S_1-S_0$ & Pro
 \section{Conclusions and Verification Summary}
 \label{sec:conclusions}
 
-This Version~2 upgrade transforms \texttt{ARR-2026-7X027P5YTZ9M88CK} from a two-point numerical note into a self-contained, machine-checked theory of semi-infinite conditional mutual information in 1D pure quantum spin chains. The universal quadratic decay law $\xicmi = \xifull/2$ (Theorem~\ref{thm:d2-chi2}--\ref{thm:bell-family}), the complete three-regime separation of $(\xifull,\xicmi,\xieven)$, the conservative $O(w^{-3})$ half-shifted Richardson estimator $\asafe(w)$ (Theorem~\ref{thm:richardson}), and the exact $L=\infty$ free-fermion Toeplitz--CTM benchmark (Tables~\ref{tab:phase-scan}--\ref{tab:v1-audit}) resolve every theoretical, numerical, and reproducibility objection raised against Version~1. All 38 Lean~4.36.0 theorems, 6 zero-float SymPy suites (7/7 \texttt{pytest -W error}), and the 50-digit benchmark and figure scripts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/semi-infinite-cmi-tfim-mps-v2} (release tag \texttt{v1.0.0}).
+This Version~2 upgrade transforms \texttt{ARR-2026-7X027P5YTZ9M88CK} from a two-point numerical note into a self-contained, machine-checked theory of semi-infinite conditional mutual information in 1D pure quantum spin chains. The universal quadratic decay law $\xicmi = \xifull/2$ (Theorem~\ref{thm:d2-chi2}--\ref{thm:bell-family}), the complete three-regime separation of $(\xifull,\xicmi,\xieven)$, the conservative $O(w^{-3})$ half-shifted Richardson estimator $\asafe(w)$ (Theorem~\ref{thm:richardson}), and the exact $L=\infty$ free-fermion Toeplitz--CTM benchmark (Tables~\ref{tab:phase-scan}--\ref{tab:v1-audit}) resolve every theoretical, numerical, and reproducibility objection raised against Version~1. All 38 Lean~4.36.0 theorems, 6 zero-float SymPy suites (7/7 \texttt{pytest -W error}), and the 50-digit benchmark and figure scripts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/semi-infinite-cmi-tfim-mps-v2} (release tag \texttt{v1.0.1}).
 
 \appendix
 

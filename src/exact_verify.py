@@ -389,8 +389,18 @@ def suite5_tfim_large_h_exact_toeplitz_series() -> dict:
     assert nu_diff == sp.Rational(1, 4) * k**3 + sp.Rational(1, 16) * k**5
     # Therefore p_- - p_+ = (nu_+ - nu_-)/2 = k^3/8 + O(k^5), so half-splitting is
     # Delta_2 = (p_- - p_+)/2 = (nu_+ - nu_-)/4 = k^3/16 + O(k^5)!
-    # With p_0 = k^2/16 (from CTM nome q = k^2/16 + O(k^4)), quadratic entropy defect is
-    # 2*H2(p_0) - (H2(p_0+Delta_2) + H2(p_0-Delta_2)) = Delta_2^2 / p_0 + O(k^6) = k^4 / 16!!
+    # With p_CTM = q/(1+q) from elliptic nome q = k^2/16 + k^4/32 + 21*k^6/1024 + O(k^8),
+    # verify exact O(k^4) cancellation between mean block occupation p_bar and p_CTM:
+    q_ctm = sp.Rational(1, 16) * k**2 + sp.Rational(1, 32) * k**4 + sp.Rational(21, 1024) * k**6
+    p_ctm = sp.series(q_ctm / (1 + q_ctm), k, 0, 7).removeO()
+    tr_M2 = sp.series(2 * g0**2 + g1**2 + gm1**2, k, 0, 7).removeO()
+    det_T2 = sp.series(g0**2 - g1 * gm1, k, 0, 7).removeO()
+    sum_nu = sp.series(sp.sqrt(tr_M2 + 2 * det_T2), k, 0, 7).removeO()
+    p_bar = sp.expand((2 - sum_nu) / 4)
+    p_diff = sp.expand(p_bar - p_ctm)
+    assert p_ctm == sp.Rational(1, 16) * k**2 + sp.Rational(7, 256) * k**4 + sp.Rational(69, 4096) * k**6
+    assert p_diff == sp.Rational(-35, 4096) * k**6
+
     delta2_leading = sp.Rational(1, 16) * k**3
     p0_leading = sp.Rational(1, 16) * k**2
     i2_leading = sp.simplify(delta2_leading**2 / p0_leading)
@@ -402,6 +412,7 @@ def suite5_tfim_large_h_exact_toeplitz_series() -> dict:
         "gm1_coeffs": {str(p): str(v) for p, v in cm1.items()},
         "w2_exact_splitting_identity": "(nu_+ - nu_-)^2 = (g_1 + g_{-1})^2",
         "w2_nu_diff_series": str(nu_diff),
+        "w2_pbar_minus_pctm_O6": str(p_diff),
         "w1_leading_cmi_coeff": "ln(2)/8 * k^2",
         "w2_leading_cmi_coeff": str(i2_leading),
     }
