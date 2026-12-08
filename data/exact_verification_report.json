@@ -1,0 +1,162 @@
+{
+  "record_id": "ARR-2026-7X027P5YTZ9M88CK",
+  "version": "v2",
+  "zero_float_arithmetic": true,
+  "suite1_cancellation_and_averaging": {
+    "odd_cancellation_exact": true,
+    "even_unaveraged_bias_symbol": "-s0 + s1",
+    "even_averaged_bias_zero": true,
+    "cat_obstruction_shift": "cat",
+    "dimerized_witness_bias": "1/2",
+    "dimerized_witness_avg_cmi": "1/3"
+  },
+  "suite2_d2_chi2_mps_and_kms_chi2": {
+    "d2_chi2_lam_e_eq_lam_p_lam_m": true,
+    "kms_chi2_p_independence_symbolic": true,
+    "pythagorean_witness_exact_charpoly_widths": [
+      1,
+      2,
+      3
+    ],
+    "zero_even_witness": {
+      "lam_e": "0",
+      "lam_p": "24/25",
+      "lam_m": "0",
+      "p0": "16/25",
+      "p1": "9/25",
+      "sqrt_p0p1": "12/25"
+    }
+  },
+  "suite3_bell_diagonal_three_regimes": {
+    "regime_A_odd_dominated": {
+      "lam_e": "31/49",
+      "lam_p": "41/49",
+      "lam_m": "23/49",
+      "lam_p_sq": "1681/2401",
+      "lam_e_sq": "961/2401",
+      "samples": {
+        "w=1": {
+          "chi2": "453/343",
+          "l1_sq_half": "9025/19208"
+        },
+        "w=2": {
+          "chi2": "82227/117649",
+          "l1_sq_half": "2825761/11529602"
+        },
+        "w=4": {
+          "chi2": "1273732464549/4747561509943",
+          "l1_sq_half": "7984925229121/66465861139202"
+        },
+        "w=6": {
+          "chi2": "23373067708586756163/191581231380566414401",
+          "l1_sq_half": "22563490300366186081/383162462761132828802"
+        }
+      }
+    },
+    "regime_B_tfim_coincidence": {
+      "lam_e": "49/81",
+      "lam_p": "7/9",
+      "lam_m": "31/81",
+      "lam_p_sq": "49/81",
+      "lam_e_sq": "2401/6561",
+      "samples": {
+        "w=1": {
+          "chi2": "7331/6561",
+          "l1_sq_half": "20449/52488"
+        },
+        "w=2": {
+          "chi2": "22441283/43046721",
+          "l1_sq_half": "2401/13122"
+        },
+        "w=4": {
+          "chi2": "282241601874563/1853020188851841",
+          "l1_sq_half": "5764801/86093442"
+        },
+        "w=6": {
+          "chi2": "4101557222643182843843/79766443076872509863361",
+          "l1_sq_half": "13841287201/564859072962"
+        }
+      }
+    },
+    "regime_C_even_dominated": {
+      "lam_e": "7/9",
+      "lam_p": "1/9",
+      "lam_m": "-1/9",
+      "lam_p_sq": "1/81",
+      "lam_e_sq": "49/81",
+      "samples": {
+        "w=1": {
+          "chi2": "17/27",
+          "l1_sq_half": "49/162"
+        },
+        "w=2": {
+          "chi2": "89/243",
+          "l1_sq_half": "2401/13122"
+        },
+        "w=4": {
+          "chi2": "1921601/14348907",
+          "l1_sq_half": "5764801/86093442"
+        },
+        "w=6": {
+          "chi2": "4613762401/94143178827",
+          "l1_sq_half": "13841287201/564859072962"
+        }
+      }
+    }
+  },
+  "suite4_multimode_turan_and_richardson": {
+    "artanh_descent_numerator": "160*w**3 + 628*w**2 + 788*w + 317",
+    "strict_descent_verified_w_1_to_20": true,
+    "sample_richardson_bounds": {
+      "w=1": {
+        "g_lo_minus_g_hi_next": "631/27000",
+        "cubic_error_cap": "143/5400"
+      },
+      "w=5": {
+        "g_lo_minus_g_hi_next": "13319/17177160",
+        "cubic_error_cap": "9769/12269400"
+      },
+      "w=11": {
+        "g_lo_minus_g_hi_next": "99311/1031550000",
+        "cubic_error_cap": "17021/174570000"
+      },
+      "w=20": {
+        "g_lo_minus_g_hi_next": "515759/28719481560",
+        "cubic_error_cap": "472249/26108619600"
+      }
+    },
+    "two_mode_ratio_w1": "1874641/3171721",
+    "two_mode_ratio_w9": "90419786742620005892532994333201/129507520497330760688568373934281"
+  },
+  "suite5_tfim_large_h_toeplitz_series": {
+    "g0_coeffs": {
+      "0": "1",
+      "2": "-1/4",
+      "4": "-3/64",
+      "6": "-5/256"
+    },
+    "g1_coeffs": {
+      "1": "-1/2",
+      "3": "-1/16",
+      "5": "-3/128"
+    },
+    "gm1_coeffs": {
+      "1": "1/2",
+      "3": "-3/16",
+      "5": "-5/128"
+    },
+    "w2_exact_splitting_identity": "(nu_+ - nu_-)^2 = (g_1 + g_{-1})^2",
+    "w2_nu_diff_series": "k**5/16 + k**3/4",
+    "w1_leading_cmi_coeff": "ln(2)/8 * k^2",
+    "w2_leading_cmi_coeff": "k**4/16"
+  },
+  "suite6_exact_finite_chain_tfim": {
+    "L2_paramagnetic_witness_h": "6/5",
+    "L2_ground_energy": "-13/5",
+    "L2_Z2_even_parity": true,
+    "L2_rho1_eigenvalues": [
+      "1/26",
+      "25/26"
+    ]
+  }
+}
